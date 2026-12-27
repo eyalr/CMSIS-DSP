@@ -86,24 +86,22 @@ ARM_DSP_ATTRIBUTE void arm_bitreversal_32(
   const uint16_t bitRevLen,
   const uint16_t *pBitRevTab)
 {
-  uint32_t a, b, i, tmp;
+  uint32_t i, tmp;
+  uint8_t *pBytes = (uint8_t *)pSrc;
 
-  for (i = 0; i < bitRevLen; )
+  for (i = 0; i < bitRevLen; i += 2)
   {
-     a = pBitRevTab[i    ] >> 2;
-     b = pBitRevTab[i + 1] >> 2;
+    /* The table contains byte offsets of complete complex pairs. */
+    uint32_t *pA = (uint32_t *)(pBytes + pBitRevTab[i]);
+    uint32_t *pB = (uint32_t *)(pBytes + pBitRevTab[i + 1]);
 
-     //real
-     tmp = pSrc[a];
-     pSrc[a] = pSrc[b];
-     pSrc[b] = tmp;
+    tmp = pA[0];
+    pA[0] = pB[0];
+    pB[0] = tmp;
 
-     //complex
-     tmp = pSrc[a+1];
-     pSrc[a+1] = pSrc[b+1];
-     pSrc[b+1] = tmp;
-
-    i += 2;
+    tmp = pA[1];
+    pA[1] = pB[1];
+    pB[1] = tmp;
   }
 }
 

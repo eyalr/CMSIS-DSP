@@ -97,14 +97,13 @@ ARM_DSP_ATTRIBUTE void arm_mfcc_f32(
 #endif
 {
   float32_t maxValue;
-  uint32_t  index; 
   uint32_t i;
   float32_t result;
   const float32_t *coefs=S->filterCoefs;
   arm_matrix_instance_f32 pDctMat;
 
   /* Normalize */
-  arm_absmax_f32(pSrc,S->fftLen,&maxValue,&index);
+  arm_absmax_no_idx_f32(pSrc,S->fftLen,&maxValue);
 
   if (maxValue != 0.0f)
   {
